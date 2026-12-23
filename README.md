@@ -1,15 +1,26 @@
 # Dance Room: base de datos en Oracle
 
-Base de datos para una academia de baile, con foco en seguridad y auditoría. Proyecto de curso.
+Base de datos para una academia de baile, con foco en seguridad, auditoría y rendimiento. Proyecto de curso hecho en equipo.
+
+## Tecnologías
+Oracle Database, SQL y PL/SQL.
 
 ## Qué incluye
-- Tablas, índices y una tabla particionada.
-- Roles, perfiles y usuarios.
-- Función de verificación de contraseñas (mínimo 12 caracteres).
-- Triggers de auditoría.
-- Vistas normales y materializadas.
+- **Modelo:** 40 tablas, 7 vistas y 7 vistas materializadas.
+- **Seguridad:** 3 roles, 3 perfiles y una función que exige contraseñas de 12 caracteres o más. Los perfiles bloquean la cuenta tras 3 intentos fallidos y vencen la contraseña a los 90 días.
+- **Auditoría:** triggers que registran los cambios.
+- **Rendimiento:** índices y una tabla de facturas particionada por año.
 
 ## Archivos
-Usuario (`CREACION_USUARIO_DANCEROOM.sql`), tablas (`CREACION_TABLAS.sql`), índices (`index.sql`), partición (`PARTICIONTABLA.sql`), seguridad (`SEGURIDAD_PASSWORDS.sql`, `CREACION_PERFILES.sql`, `CREACION_ROLES.sql`, `CREACION_USUARIOS.sql`), auditoría (`ALTERAUDITORIA.sql`, `TRIGGERS_AUDITORIA.sql`) y vistas (`VistasNormales_y_Vistas_materializadas.sql`). `DROP_TABLAS.sql` borra las tablas.
 
-Las contraseñas de los scripts son de ejemplo: hay que cambiarlas antes de usarlos.
+| Tema | Scripts |
+|---|---|
+| Usuario dueño del esquema | `CREACION_USUARIO_DANCEROOM.sql` |
+| Tablas, índices y partición | `CREACION_TABLAS.sql`, `index.sql`, `PARTICIONTABLA.sql` |
+| Seguridad | `SEGURIDAD_PASSWORDS.sql`, `CREACION_PERFILES.sql`, `CREACION_ROLES.sql`, `CREACION_USUARIOS.sql` |
+| Auditoría | `ALTERAUDITORIA.sql`, `TRIGGERS_AUDITORIA.sql` |
+| Vistas | `VistasNormales_y_Vistas_materializadas.sql` |
+| Limpieza (**borra las tablas**) | `DROP_TABLAS.sql` |
+
+## Alcance
+Es solo la base de datos: no incluye una aplicación. Las contraseñas de los scripts son de ejemplo y hay que cambiarlas antes de usarlos.
